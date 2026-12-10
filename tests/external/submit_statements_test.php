@@ -51,6 +51,7 @@ final class submit_statements_test extends \externallib_advanced_testcase {
     protected function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();
+        $this->setAdminUser(); // The H5P activity generator needs a current user.
 
         $generator = $this->getDataGenerator();
         $this->course = $generator->create_course();
