@@ -25,9 +25,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['error:invalidjson'] = 'The statements are not valid JSON: {$a}';
+$string['error:nostatements'] = 'The request contains no statements.';
 $string['error:notanactivity'] = 'The statement object must be an xAPI activity.';
 $string['error:notanh5pactivity'] = 'The course module {$a} is not an H5P activity.';
-$string['error:nostatements'] = 'The request contains no statements.';
 $string['error:notanobject'] = 'Each statement must be a JSON object.';
 $string['error:notprocessed'] = 'The statement was not accepted. Check that the learner is enrolled, tracking is enabled and the statement has a result with the verb "answered" or "completed".';
 $string['error:toomanystatements'] = 'At most {$a} statements can be sent in one request.';

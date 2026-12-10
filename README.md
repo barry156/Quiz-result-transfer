@@ -43,7 +43,7 @@ Danach in Moodle unter *Website-Administration → Mitteilungen* die Installatio
 1. **Webservices aktivieren** und das REST-Protokoll einschalten.
 2. Einen Benutzer für die externe Anwendung anlegen (z. B. `h5p-integration`).
 3. Eine Rolle „H5P-Integration“ im Systemkontext anlegen mit
-   `local/h5p_results_transfer:submit` und `moodle/course:view`, und sie dem Benutzer zuweisen.
+   `local/h5p_results_transfer:submit`, `moodle/course:view` und `mod/h5pactivity:view`, und sie dem Benutzer zuweisen.
 4. Unter *Externe Webservices* den Dienst **H5P results transfer** aktivieren und den Benutzer als autorisierten Benutzer hinzufügen.
 5. Für den Benutzer ein Token für diesen Dienst erstellen.
 6. In der H5P-Aktivität muss die **Bewertungsverfolgung** aktiviert sein.

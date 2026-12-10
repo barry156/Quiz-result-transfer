@@ -64,6 +64,7 @@ final class submit_statements_test extends \externallib_advanced_testcase {
         $system = context_system::instance();
         assign_capability('local/h5p_results_transfer:submit', CAP_ALLOW, $roleid, $system->id);
         assign_capability('moodle/course:view', CAP_ALLOW, $roleid, $system->id);
+        assign_capability('mod/h5pactivity:view', CAP_ALLOW, $roleid, $system->id);
         role_assign($roleid, $this->integration->id, $system->id);
     }
 
@@ -128,7 +129,8 @@ final class submit_statements_test extends \externallib_advanced_testcase {
     }
 
     public function test_capability_is_required(): void {
-        $this->setUser($this->getDataGenerator()->create_user());
+        // A teacher can open the activity but must not submit results for others.
+        $this->setUser($this->getDataGenerator()->create_and_enrol($this->course, 'editingteacher'));
         $this->expectException(required_capability_exception::class);
         $this->submit($this->activity->cmid, $this->statement('lea@example.com', 'https://h5p.example.com/content/42'));
     }
@@ -185,6 +187,7 @@ final class submit_statements_test extends \externallib_advanced_testcase {
     public function test_invalid_json(): void {
         $this->setUser($this->integration);
         $this->expectException(moodle_exception::class);
+        $this->expectExceptionMessageMatches('/not valid JSON/');
         submit_statements::execute($this->activity->cmid, '{not json');
     }
 
